@@ -3,10 +3,10 @@ import numpy as np
 class linear_congruential_generator:
     """
     A linear congruential generator
-    """
+    """ 
     def __init__(self, seed=0):
         M = 2147483647
-        A = 214013
+        A = 214013 
         C = 2531011
         if seed < 0 or seed > M:
             raise ValueError("seed must be between 0 and M")
