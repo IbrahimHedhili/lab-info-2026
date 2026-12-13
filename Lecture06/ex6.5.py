@@ -16,12 +16,15 @@ import numpy as np
 def my_function(x):
     return x**2 - 7.3 * x + 4
 
+def my_function_2(x):
+    return np.e**x - 5*x
+
 def calcolo_tempo_impiegato(func, n = 100, mostra_val = False):
     time_interval = np.full(n, 0.)
     minimum = np.full(n, 0.)
     for i in range(n):
         start_tm = tm.time()
-        minimum[i] = func(my_function, -10, 10)
+        minimum[i] = func(my_function_2, -100, 100, prec= 1e-10)
         end_tm = tm.time()
         time_interval[i] = end_tm - start_tm
 
@@ -51,10 +54,15 @@ def main():
 
     N = 10
     mostra_v = False
+    tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_recursive, mostra_val=mostra_v, n = N))
+    tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method, mostra_val=mostra_v, n = N))
+    tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_eff, mostra_val=mostra_v, n = N))
+    tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_eff_recursive, mostra_val=mostra_v, n = N))
+    tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_2, mostra_val=mostra_v, n = N))
 
 

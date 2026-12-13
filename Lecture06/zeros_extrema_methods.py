@@ -66,9 +66,9 @@ def golden_ratio_search_method_recursive (
     x_1_r = xMin + (1 - R) *  (xMax - xMin)
 
     if(g(x_r) < g(x_1_r)):
-        return golden_ratio_search_method_recursive(g, x_1_r, xMax)
+        return golden_ratio_search_method_recursive(g, x_1_r, xMax, prec)
     else:
-        return golden_ratio_search_method_recursive(g, xMin, x_r)
+        return golden_ratio_search_method_recursive(g, xMin, x_r, prec)
 
 
 def golden_ratio_search_method_2 (
@@ -110,9 +110,9 @@ def golden_ratio_search_method_maximum_recursive (
     x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
 
     if(g(x_r) > g(x_1_r)):
-        return golden_ratio_search_method_recursive(g,x_1_r, xMax)
+        return golden_ratio_search_method_recursive(g,x_1_r, xMax, prec)
     else:
-        return golden_ratio_search_method_recursive(g, xMin, x_r)
+        return golden_ratio_search_method_recursive(g, xMin, x_r, prec)
     
 
 def golden_ratio_search_method_eff (
@@ -160,7 +160,7 @@ def golden_ratio_search_method_eff_recursive (
     
     if(g(x_r) < g(x_1_r)):
         new_x_r = R * (xMax - x_1_r) + x_1_r
-        return golden_ratio_search_method_eff_recursive(g, x_1_r, xMax, x_r, new_x_r)
+        return golden_ratio_search_method_eff_recursive(g, x_1_r, xMax, x_r, new_x_r, prec)
     else:
         new_x_1_r = xMin + (1 - R) * (x_r - xMin)
-        return golden_ratio_search_method_eff_recursive(g, xMin, x_r, new_x_1_r, x_1_r)
+        return golden_ratio_search_method_eff_recursive(g, xMin, x_r, new_x_1_r, x_1_r, prec)
