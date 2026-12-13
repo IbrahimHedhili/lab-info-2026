@@ -1,3 +1,6 @@
+
+import math
+
 def bisezione (
     g,              # funzione di cui trovare lo zero
     xMin,           # minimo dell'intervallo          
@@ -36,8 +39,7 @@ def golden_ratio_search_method (
     xMax,           # massimo dell'intervallo         
     prec = 0.0001): # precisione della funzione        
     '''
-    Funzione che calcola l'estremo
-    con il metodo della bisezione
+    Funzione che calcola il minimo
     '''
     
     while(xMax - xMin > prec):
@@ -56,20 +58,18 @@ def golden_ratio_search_method_recursive (
     xMax,           # massimo dell'intervallo         
     prec = 0.0001): # precisione della funzione        
     '''
-    Funzione che calcola l'estremo
-    con il metodo della bisezione
+    Funzione che calcola il minimo
     '''
-    if xMax - xMin > prec : return (xMax + xMin) * 0.5
+    if (xMax - xMin) < prec : return (xMax + xMin) * 0.5
 
     x_r = 0.618 * (xMax - xMin) + xMin
     x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
 
     if(g(x_r) < g(x_1_r)):
-        return golden_ratio_search_method_recursive(g,x_1_r, xMax)
+        return golden_ratio_search_method_recursive(g, x_1_r, xMax)
     else:
         return golden_ratio_search_method_recursive(g, xMin, x_r)
 
-import math
 
 def golden_ratio_search_method_2 (
     g,              # funzione di cui trovare l'estremo
@@ -77,10 +77,9 @@ def golden_ratio_search_method_2 (
     xMax,           # massimo dell'intervallo         
     prec = 0.0001): # precisione della funzione        
     '''
-    Funzione che calcola l'estremo
-    con il metodo della bisezione
+    Funzione che calcola il minimo
     '''
-    R = (math.sqrt(5) - 1) * 0.5
+    R = 0.618
     x_r = R * (xMax - xMin) + xMin
     x_1_r = xMin + (xMax - x_r)
     while(xMax - xMin > prec):
@@ -103,10 +102,9 @@ def golden_ratio_search_method_maximum_recursive (
     xMax,           # massimo dell'intervallo         
     prec = 0.0001): # precisione della funzione        
     '''
-    Funzione che calcola l'estremo
-    con il metodo della bisezione
+    Funzione che calcola il minimo
     '''
-    if xMax - xMin > prec : return (xMax + xMin) * 0.5
+    if xMax - xMin < prec : return (xMax + xMin) * 0.5
 
     x_r = 0.618 * (xMax - xMin) + xMin
     x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
@@ -116,3 +114,54 @@ def golden_ratio_search_method_maximum_recursive (
     else:
         return golden_ratio_search_method_recursive(g, xMin, x_r)
     
+
+def golden_ratio_search_method_eff (
+    g,              # funzione di cui trovare l'estremo
+    xMin,           # minimo dell'intervallo          
+    xMax,           # massimo dell'intervallo         
+    prec = 0.0001): # precisione della funzione        
+    '''
+    Funzione che calcola il minimo
+    mantenedo un estremo in più ad ogni iterazione
+    cosi da non doverlo ricalcolare
+    '''
+    R = 0.618
+    x_r = R * (xMax - xMin) + xMin
+    x_1_r = xMax - x_r + xMin
+    while(xMax - xMin > prec):
+        if(g(x_r) < g(x_1_r)):
+            xMin = x_1_r
+            x_1_r = x_r
+            x_r = xMax - x_1_r + xMin
+        else:
+            xMax = x_r
+            x_r = x_1_r
+            x_1_r = xMax - x_r + xMin
+
+    return (xMax + xMin)* 0.5
+
+
+def golden_ratio_search_method_eff_recursive (
+    g,              # funzione di cui trovare l'estremo
+    xMin,           # minimo dell'intervallo          
+    xMax,           # massimo dell'intervallo
+    x_1_r = None,            #
+    x_r = None,            #3.4028235e38
+    prec = 0.0001): # precisione della funzione        
+    '''
+    Funzione che calcola il minimo
+    '''
+    if (xMax - xMin )< prec : return (xMax + xMin) * 0.5
+
+    if x_r is None:
+        x_r = 0.618 * (xMax - xMin) + xMin
+    if x_1_r is None:
+        x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
+    
+    if(g(x_r) < g(x_1_r)):
+        new_x_r = (xMax - x_r + x_1_r)
+        return golden_ratio_search_method_eff_recursive(g, x_1_r, xMax, x_r, new_x_r)
+    elif(g(x_r) > g(x_1_r)):
+        new_x_1_r = (x_r - x_1_r + xMin)
+        return golden_ratio_search_method_eff_recursive(g, xMin, x_r, new_x_1_r, x_1_r)
+    else: return (x_1_r + x_r) * 0.5
