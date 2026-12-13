@@ -65,8 +65,9 @@ def main():
     end_tm = tm.time()
     print("time for golden_ratio_search_method_recursive : ", (end_tm - start_tm)*10**6, "micros")"""
 
-    N = 10
     mostra_v = False
+    """
+    N = 10
     tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_recursive, mostra_val=mostra_v, n = N))
     tm.sleep(1)
@@ -76,19 +77,19 @@ def main():
     tm.sleep(1)
     print(calcolo_tempo_impiegato(golden_ratio_search_method_eff_recursive, mostra_val=mostra_v, n = N))
     tm.sleep(1)
-    print(calcolo_tempo_impiegato(golden_ratio_search_method_2, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato(golden_ratio_search_method_2, mostra_val=mostra_v, n = N))"""
 
     print("\n tempo preciso::")
     tm.sleep(1)
-    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_recursive, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_recursive, mostra_val=mostra_v))
     tm.sleep(1)
-    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method, mostra_val=mostra_v))
     tm.sleep(1)
-    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_eff, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_eff, mostra_val=mostra_v))
     tm.sleep(1)
-    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_eff_recursive, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_eff_recursive, mostra_val=mostra_v))
     tm.sleep(1)
-    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_2, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato_preciso(golden_ratio_search_method_2, mostra_val=mostra_v))
 
 
 if __name__ == "__main__":
