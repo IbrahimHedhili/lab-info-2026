@@ -8,6 +8,7 @@ from zeros_extrema_methods import golden_ratio_search_method
 from zeros_extrema_methods import golden_ratio_search_method_recursive
 from zeros_extrema_methods import golden_ratio_search_method_eff
 from zeros_extrema_methods import golden_ratio_search_method_eff_recursive
+from zeros_extrema_methods import golden_ratio_search_method_2
 
 import time as tm
 import numpy as np
@@ -47,12 +48,14 @@ def main():
     min_2 = golden_ratio_search_method_recursive(my_function, -10, 10)
     end_tm = tm.time()
     print("time for golden_ratio_search_method_recursive : ", (end_tm - start_tm)*10**6, "micros")"""
+
     N = 10
     mostra_v = False
     print(calcolo_tempo_impiegato(golden_ratio_search_method_recursive, mostra_val=mostra_v, n = N))
     print(calcolo_tempo_impiegato(golden_ratio_search_method, mostra_val=mostra_v, n = N))
     print(calcolo_tempo_impiegato(golden_ratio_search_method_eff, mostra_val=mostra_v, n = N))
-    print(calcolo_tempo_impiegato(golden_ratio_search_method_eff_recursive, mostra_val=True, n = N))
+    print(calcolo_tempo_impiegato(golden_ratio_search_method_eff_recursive, mostra_val=mostra_v, n = N))
+    print(calcolo_tempo_impiegato(golden_ratio_search_method_2, mostra_val=mostra_v, n = N))
 
 
 if __name__ == "__main__":

@@ -41,10 +41,10 @@ def golden_ratio_search_method (
     '''
     Funzione che calcola il minimo
     '''
-    
+    R = (5**0.5 - 1) / 2
     while(xMax - xMin > prec):
-        x_r = 0.618 * (xMax - xMin) + xMin
-        x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
+        x_r = R * (xMax - xMin) + xMin
+        x_1_r = xMin + (1 - R) *  (xMax - xMin)
         if(g(x_r) < g(x_1_r)):
             xMin = x_1_r
         else:
@@ -61,9 +61,9 @@ def golden_ratio_search_method_recursive (
     Funzione che calcola il minimo
     '''
     if (xMax - xMin) < prec : return (xMax + xMin) * 0.5
-
-    x_r = 0.618 * (xMax - xMin) + xMin
-    x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
+    R = (5**0.5 - 1) / 2
+    x_r = R * (xMax - xMin) + xMin
+    x_1_r = xMin + (1 - R) *  (xMax - xMin)
 
     if(g(x_r) < g(x_1_r)):
         return golden_ratio_search_method_recursive(g, x_1_r, xMax)
@@ -79,8 +79,8 @@ def golden_ratio_search_method_2 (
     '''
     Funzione che calcola il minimo
     '''
-    R = 0.618
-    x_r = R * (xMax - xMin) + xMin
+ 
+    x_r = (5**0.5 - 1) / 2 * (xMax - xMin) + xMin
     x_1_r = xMin + (xMax - x_r)
     while(xMax - xMin > prec):
 
@@ -125,18 +125,19 @@ def golden_ratio_search_method_eff (
     mantenedo un estremo in più ad ogni iterazione
     cosi da non doverlo ricalcolare
     '''
-    R = 0.618
+    R = (5**0.5 - 1) / 2
     x_r = R * (xMax - xMin) + xMin
     x_1_r = xMax - x_r + xMin
+
     while(xMax - xMin > prec):
         if(g(x_r) < g(x_1_r)):
             xMin = x_1_r
             x_1_r = x_r
-            x_r = xMax - x_1_r + xMin
+            x_r = R * (xMax - xMin) + xMin
         else:
             xMax = x_r
             x_r = x_1_r
-            x_1_r = xMax - x_r + xMin
+            x_1_r = xMin + (1 - R) *  (xMax - xMin)
 
     return (xMax + xMin)* 0.5
 
@@ -146,22 +147,20 @@ def golden_ratio_search_method_eff_recursive (
     xMin,           # minimo dell'intervallo          
     xMax,           # massimo dell'intervallo
     x_1_r = None,            #
-    x_r = None,            #3.4028235e38
+    x_r = None,            #
     prec = 0.0001): # precisione della funzione        
     '''
     Funzione che calcola il minimo
     '''
-    if (xMax - xMin )< prec : return (xMax + xMin) * 0.5
-
-    if x_r is None:
-        x_r = 0.618 * (xMax - xMin) + xMin
-    if x_1_r is None:
-        x_1_r = xMin + (1 - 0.618) *  (xMax - xMin)
+    if (xMax - xMin ) < prec : return (xMax + xMin) * 0.5
+    R = (5**0.5 - 1) / 2
+    if x_r is None or x_1_r is None:
+        x_r = R* (xMax - xMin) + xMin
+        x_1_r = xMin + (1 - R )*  (xMax - xMin)
     
     if(g(x_r) < g(x_1_r)):
-        new_x_r = (xMax - x_r + x_1_r)
+        new_x_r = R * (xMax - x_1_r) + x_1_r
         return golden_ratio_search_method_eff_recursive(g, x_1_r, xMax, x_r, new_x_r)
-    elif(g(x_r) > g(x_1_r)):
-        new_x_1_r = (x_r - x_1_r + xMin)
+    else:
+        new_x_1_r = xMin + (1 - R) * (x_r - xMin)
         return golden_ratio_search_method_eff_recursive(g, xMin, x_r, new_x_1_r, x_1_r)
-    else: return (x_1_r + x_r) * 0.5
