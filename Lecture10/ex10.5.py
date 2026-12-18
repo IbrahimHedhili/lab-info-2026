@@ -66,7 +66,7 @@ def main():
     a_N_gen = np.array([int(4**(i+1)) for i in range(6)])
     a_expLL = []
     for c in range(len(a_N_gen)):
-        a_expLL.append(fix_exp_log_likelihood( np.array( exp_generator(tau, a_N_gen[c]) ) ))
+        a_expLL.append(np.vectorize(fix_exp_log_likelihood( np.array( exp_generator(tau, a_N_gen[c]) ) )))
     
     fig, ax = plt.subplots()
 
@@ -77,6 +77,7 @@ def main():
         y_coord = np.full(N, 0.)
         for i in range(N):
             y_coord[i] = a_expLL[k](x_coord[i])
+
         l_max = sezioneAureaMax( a_expLL[k], 0.00001, 100., 0.0001)
         print(l_max)
         y_coord = y_coord - (a_expLL[k](l_max))

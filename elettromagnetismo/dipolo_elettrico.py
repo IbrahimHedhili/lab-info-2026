@@ -2,12 +2,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # 1. Griglia 2D
-x = np.linspace(-3, 3, 200)
-y = np.linspace(-3, 3, 200)
+x = np.linspace(-2, 2, 100)
+y = np.linspace(-2, 2, 100)
 X, Y = np.meshgrid(x, y)
 
 # 2. Cariche: (q, x0, y0)
-cariche = [(+1.0, -1.0, 0.0), (+1.0, 1.0, 0.0)]
+cariche = [(+1.0, -1.0, 0.0), (-1.0, 1.0, 0.0)]
 
 Ex = np.zeros_like(X)
 Ey = np.zeros_like(Y)
